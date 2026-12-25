@@ -374,7 +374,6 @@ function search(q){
   IDS.forEach(id=>T[id].units.forEach(u=>{if(matches(u.n,q))(by[u.n]=by[u.n]||[]).push({id,c:u.c})}));
   Object.entries(by).forEach(([n,list])=>{names.add(n);list.forEach(x=>all.add(x.id));heads.push([n,summary(list.map(x=>x.id),list.every(x=>x.c)?`รวม ${list.reduce((a,x)=>a+x.c,0)} คน`:"")])});
   const group=(title,ids)=>{if(ids.length){ids.forEach(i=>all.add(i));heads.push([title,summary(ids)])}};
-  if(norm(q).length>2)for(const k in G)if(norm(G[k][0]).includes(norm(q)))group("สายงานสีนี้: "+G[k][0],IDS.filter(i=>T[i].g===k));
   if(norm(q).length>2&&"โต๊ะอิสลาม".includes(norm(q)))group("โต๊ะอิสลาม",IDS.filter(i=>T[i].isl));
   if(!all.size){out.innerHTML='<div class="res">ไม่พบหน่วยงานนี้ ลองพิมพ์คำสั้นลง หรือดูแท็บ “รายชื่อทุกโต๊ะ”</div>';pin([]);setZoom(1);return}
   render(heads,[...all],names);
