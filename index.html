@@ -355,7 +355,7 @@ IDS.forEach(id=>{
 });
 function card(id,names){
   const t=T[id];
-  return `<div class="tc"><header>${chip(id)}<b>รวม ${t.total} คน</b></header><div class="dv">${esc(G[t.g][0])}${t.isl?" · โต๊ะอิสลาม":""}</div><ul>${t.units.map(u=>`<li${names.has(u.n)?' class="me"':""}><span>${esc(u.n)}</span><span>${u.c?u.c+" คน":""}</span></li>`).join("")}</ul>${t.units.some(u=>!u.c)?'<div class="dv">หน่วยงานข้างต้นนั่งร่วมกัน รวม 10 คนต่อโต๊ะ</div>':""}</div>`;
+  return `<div class="tc"><header>${chip(id)}<b>รวม ${t.total} คน</b></header><ul>${t.units.map(u=>`<li${names.has(u.n)?' class="me"':""}><span>${esc(u.n)}</span><span>${u.c?u.c+" คน":""}</span></li>`).join("")}</ul>${t.units.some(u=>!u.c)?'<div class="dv">หน่วยงานข้างต้นนั่งร่วมกัน รวม 10 คนต่อโต๊ะ</div>':""}</div>`;
 }
 function render(heads,ids,names){
   const order=IDS.filter(i=>ids.includes(i));
